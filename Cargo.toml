@@ -1,6 +1,6 @@
 [package]
 name = "bus-bridge"
-version = "0.2.1"
+version = "0.3.0"
 description = "Reference transports for bus-contract's crossing contract: a link that carries relayable events and requests between two buses, in one process or over a Unix socket, with reconnection from a cursor and bounded in-flight work"
 readme = "README.md"
 keywords = ["event-bus", "ipc", "bus-contract", "relay", "unix-socket"]
@@ -19,9 +19,9 @@ authors = ["The bus-bridge contributors"]
 unix = ["dep:rustix", "dep:nix"]
 
 [dependencies]
-bus-contract = "0.5.0"
-bus-contract-crossing = "0.2.0"
-bus-contract-journal = "0.2.0"
+bus-contract = "1"
+bus-contract-crossing = "0.3"
+bus-contract-journal = "0.3"
 
 [target.'cfg(any(target_os = "linux", target_os = "android"))'.dependencies]
 rustix = { version = "1.1", default-features = false, features = ["std", "net", "process"], optional = true }
@@ -32,7 +32,7 @@ nix = { version = "0.32", default-features = false, features = ["user", "socket"
 [dev-dependencies]
 # Two kernels to join, and the crossing conformance group run across
 # the link.
-bus-kernel = { version = "0.3.1", features = ["conformance"] }
+bus-kernel = { version = "0.4", features = ["conformance"] }
 
 [package.metadata.docs.rs]
 all-features = true

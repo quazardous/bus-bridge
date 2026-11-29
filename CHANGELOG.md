@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.3.0
+
+Moves to bus-contract 1.0 with `bus-contract-crossing` and
+`bus-contract-journal` at 0.3 (and bus-kernel 0.4 in the tests). No
+code change: bus-contract 1.0 is the API of 0.5 declared stable. A
+minor bump because bus-bridge's API takes and returns the contract's
+types: a user moves the core and the capability crates together, to
+`"1"` and `"0.3"`, or Cargo pulls two core versions and the traits do
+not match.
+
 ## 0.2.1
 
 - A fact crosses an idle link at once: the sending side no longer
